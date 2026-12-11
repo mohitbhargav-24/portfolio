@@ -498,26 +498,6 @@
       });
     }
 
-    // Mailto contact form
-    const form = document.getElementById('contact-form');
-    if (form) {
-      form.addEventListener('submit', (event) => {
-        event.preventDefault();
-        const name = form.querySelector('#contact-name')?.value.trim() || '';
-        const email = form.querySelector('#contact-email')?.value.trim() || '';
-        const message = form.querySelector('#contact-message')?.value.trim() || '';
-
-        if (!name || !email || !message) {
-          showToast('Please fill in your name, email, and message.');
-          return;
-        }
-
-        const subject = encodeURIComponent(`Portfolio Inquiry from ${name}`);
-        const body = encodeURIComponent(`Name: ${name}\nEmail: ${email}\n\n${message}`);
-        window.location.href = `mailto:mohitbhargav094@gmail.com?subject=${subject}&body=${body}`;
-        showToast('Opening your email client...');
-      });
-    }
   }
 
   /* ========================================================================

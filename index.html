@@ -410,12 +410,12 @@
       </div>
     </section>
 
-    <!-- 6. PLAY ZONE: BUG CATCHER MINI GAME -->
+    <!-- 6. PLAY ZONE: NEON GRID ARENA -->
     <section id="play-zone" class="section">
       <div class="container">
         <div class="section-header reveal">
           <span class="mono-label">05 / Interactive</span>
-          <h2 class="section-title">Play Zone: Bug Catcher</h2>
+          <h2 class="section-title">Play Zone: Neon Grid</h2>
         </div>
 
         <div class="game-wrapper glass-card reveal">
@@ -426,8 +426,12 @@
                 <span id="game-score" class="hud-value">0</span>
               </div>
               <div class="hud-pill">
-                <span class="hud-label">Time Left</span>
-                <span id="game-timer" class="hud-value">30s</span>
+                <span class="hud-label">Combo</span>
+                <span id="game-combo" class="hud-value">x1</span>
+              </div>
+              <div class="hud-pill">
+                <span class="hud-label">Lives</span>
+                <span id="game-lives" class="hud-value">3</span>
               </div>
               <div class="hud-pill">
                 <span class="hud-label">Best</span>
@@ -441,26 +445,32 @@
           </div>
 
           <div class="game-legend" aria-label="Game rules">
-            <span class="legend-item"><span class="legend-badge badge-bug" aria-hidden="true">🐞</span> Bug <strong>+1</strong></span>
-            <span class="legend-item"><span class="legend-badge badge-gold" aria-hidden="true">✨</span> Golden Bug <strong>+5</strong></span>
-            <span class="legend-item"><span class="legend-badge badge-hazard" aria-hidden="true">;</span><span class="legend-badge badge-hazard" aria-hidden="true">☕</span> Avoid <strong>-2</strong></span>
+            <span class="legend-item"><span class="legend-badge badge-bug" aria-hidden="true">◆</span> Collect energy</span>
+            <span class="legend-item"><span class="legend-badge badge-gold" aria-hidden="true">✦</span> Rare core <strong>x3</strong></span>
+            <span class="legend-item"><span class="legend-badge badge-hazard" aria-hidden="true">×</span> Avoid glitches</span>
+            <span class="legend-item"><span class="legend-badge badge-shield" aria-hidden="true">⬡</span> Shield</span>
           </div>
 
           <div
             id="game-board"
             class="game-board"
             role="region"
-            aria-label="Bug Catcher game board"
+            aria-label="Neon Grid arcade game board"
           >
+            <canvas id="game-canvas" aria-label="Neon Grid game"></canvas>
+            <div class="game-status-bar">
+              <span id="game-time">01:00</span>
+              <span id="game-stage">SECTOR 1</span>
+            </div>
             <!-- Start / Game Over Overlay -->
             <div id="game-overlay" class="game-overlay">
               <div class="overlay-content" id="game-overlay-content">
-                <h3 class="overlay-title" id="overlay-title">Ready to Debug?</h3>
+                <h3 class="overlay-title" id="overlay-title">Enter the Neon Grid</h3>
                 <p class="overlay-msg" id="overlay-msg">
-                  Tap bugs before they vanish! Catch golden bugs for +5, and never tap a semicolon or coffee cup (-2).
+                  Move with WASD or arrow keys. Collect energy, chain combos, and dodge glitches for 60 seconds.
                 </p>
                 <button type="button" id="overlay-action-btn" class="btn btn-primary">
-                  Start Catching Bugs
+                  Enter Arena
                 </button>
               </div>
             </div>
@@ -556,7 +566,7 @@
           <h2 class="section-title">Let's build something together</h2>
         </div>
 
-        <div class="contact-grid">
+        <div class="contact-grid contact-grid-single">
           <div class="glass-card contact-info-card reveal">
             <p class="contact-lead">
               Open to software engineering internships, entry-level roles, and collaborative tech projects.
@@ -589,25 +599,6 @@
               </a>
             </div>
           </div>
-
-          <form id="contact-form" class="glass-card contact-form reveal" novalidate>
-            <div class="form-field">
-              <label for="contact-name" class="form-label">Your Name</label>
-              <input type="text" id="contact-name" name="name" class="form-input" placeholder="Alex Sharma" required autocomplete="name">
-            </div>
-            <div class="form-field">
-              <label for="contact-email" class="form-label">Your Email</label>
-              <input type="email" id="contact-email" name="email" class="form-input" placeholder="you@example.com" required autocomplete="email">
-            </div>
-            <div class="form-field">
-              <label for="contact-message" class="form-label">Message</label>
-              <textarea id="contact-message" name="message" rows="4" class="form-input" placeholder="Hi Mohit, let's connect about..." required></textarea>
-            </div>
-            <button type="submit" class="btn btn-primary btn-full">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
-              <span>Send via Email Client</span>
-            </button>
-          </form>
         </div>
       </div>
     </section>

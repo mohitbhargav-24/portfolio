@@ -1258,7 +1258,7 @@ p {
 }
 
 /* ==========================================================================
-   6. Play Zone: Bug Catcher Mini Game
+   6. Play Zone: Neon Grid Arena
    ========================================================================== */
 .game-wrapper {
   padding: clamp(1.1rem, 3vw, 1.75rem);
@@ -1344,6 +1344,11 @@ p {
   border-color: rgba(218, 217, 206, 0.35);
 }
 
+.legend-badge.badge-shield {
+  background: rgba(130, 180, 210, 0.22);
+  border-color: rgba(130, 210, 210, 0.65);
+}
+
 .legend-item strong {
   color: var(--cream);
   font-family: var(--font-mono);
@@ -1361,6 +1366,31 @@ p {
   overflow: hidden;
   touch-action: manipulation;
   user-select: none;
+}
+
+#game-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  cursor: crosshair;
+  touch-action: none;
+}
+
+.game-status-bar {
+  position: absolute;
+  z-index: 3;
+  top: 12px;
+  left: 14px;
+  right: 14px;
+  display: flex;
+  justify-content: space-between;
+  pointer-events: none;
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  letter-spacing: 0.12em;
+  color: var(--sage);
 }
 
 .game-overlay {
@@ -1410,79 +1440,6 @@ p {
   background: rgba(86, 130, 89, 0.25);
   border: 1px solid var(--green);
   color: var(--cream);
-}
-
-/* Spawned Game Entities (52x52 >= 44px touch target) */
-.bug-target {
-  position: absolute;
-  width: 52px;
-  height: 52px;
-  border-radius: 14px;
-  display: grid;
-  place-items: center;
-  cursor: pointer;
-  border: 1px solid var(--border-sage);
-  background: rgba(51, 80, 70, 0.85);
-  color: var(--cream);
-  font-size: 1.4rem;
-  font-family: var(--font-mono);
-  font-weight: 700;
-  touch-action: manipulation;
-  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.35);
-  animation: bugPopIn 0.18s var(--ease-out) forwards;
-}
-
-.bug-target.is-golden {
-  background: rgba(86, 130, 89, 0.92);
-  border-color: var(--cream);
-  box-shadow: 0 0 20px rgba(167, 179, 140, 0.55);
-}
-
-.bug-target.is-hazard {
-  background: rgba(45, 34, 34, 0.9);
-  border-color: rgba(218, 217, 206, 0.45);
-}
-
-.bug-target.is-leaving {
-  opacity: 0;
-  transform: scale(0.7);
-  transition: opacity 0.16s ease, transform 0.16s ease;
-}
-
-@keyframes bugPopIn {
-  from {
-    opacity: 0;
-    transform: scale(0.65);
-  }
-  to {
-    opacity: 1;
-    transform: scale(1);
-  }
-}
-
-.score-float {
-  position: absolute;
-  font-family: var(--font-mono);
-  font-size: 0.95rem;
-  font-weight: 700;
-  pointer-events: none;
-  color: var(--cream);
-  animation: floatScore 0.6s var(--ease-out) forwards;
-}
-
-.score-float.is-neg {
-  color: #E5A99C;
-}
-
-@keyframes floatScore {
-  from {
-    opacity: 1;
-    transform: translate3d(0, 0, 0);
-  }
-  to {
-    opacity: 0;
-    transform: translate3d(0, -28px, 0);
-  }
 }
 
 /* ==========================================================================
@@ -1655,14 +1612,12 @@ p {
   gap: 1.5rem;
 }
 
-@media (min-width: 820px) {
-  .contact-grid {
-    grid-template-columns: 1fr 1.15fr;
-  }
+.contact-grid-single {
+  max-width: 760px;
+  margin-inline: auto;
 }
 
-.contact-info-card,
-.contact-form {
+.contact-info-card {
   padding: clamp(1.35rem, 3vw, 2rem);
   display: flex;
   flex-direction: column;
@@ -1705,44 +1660,6 @@ p {
   display: flex;
   flex-wrap: wrap;
   gap: 0.65rem;
-}
-
-.form-field {
-  display: flex;
-  flex-direction: column;
-  gap: 0.4rem;
-}
-
-.form-label {
-  font-family: var(--font-mono);
-  font-size: var(--text-xs);
-  color: var(--sage);
-}
-
-.form-input {
-  width: 100%;
-  min-height: 44px;
-  padding: 0.7rem 0.9rem;
-  border-radius: var(--radius-sm);
-  background: rgba(15, 26, 21, 0.75);
-  border: 1px solid var(--border-sage);
-  color: var(--cream);
-  transition: border-color 0.2s ease, box-shadow 0.2s ease;
-}
-
-.form-input::placeholder {
-  color: rgba(167, 179, 140, 0.55);
-}
-
-.form-input:focus {
-  outline: none;
-  border-color: var(--sage);
-  box-shadow: 0 0 0 3px rgba(86, 130, 89, 0.35);
-}
-
-textarea.form-input {
-  resize: vertical;
-  min-height: 110px;
 }
 
 /* ==========================================================================
@@ -1844,8 +1761,7 @@ textarea.form-input {
   .photo-tilt-card,
   .photo-shine,
   .float-chip,
-  .bug-target,
-  .score-float {
+  #game-canvas {
     animation: none !important;
   }
 
