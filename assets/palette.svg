@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 260" width="720" height="260">
+  <rect width="720" height="260" rx="16" fill="#0F1A15"/>
+  <text x="32" y="42" font-family="sans-serif" font-size="16" font-weight="700" fill="#DAD9CE">Mohit Bhargav Portfolio — Forest-Tech Color Palette</text>
+  <text x="32" y="64" font-family="monospace" font-size="12" fill="#A7B38C">Dark-first WCAG AA theme matching resume PDF aesthetic</text>
+
+  <g transform="translate(32, 90)">
+    <rect width="98" height="100" rx="10" fill="#DAD9CE" stroke="#A7B38C" stroke-width="1"/>
+    <text x="49" y="124" text-anchor="middle" font-family="monospace" font-size="12" fill="#DAD9CE">--cream</text>
+    <text x="49" y="142" text-anchor="middle" font-family="monospace" font-size="11" fill="#A7B38C">#DAD9CE</text>
+  </g>
+  <g transform="translate(144, 90)">
+    <rect width="98" height="100" rx="10" fill="#A7B38C"/>
+    <text x="49" y="124" text-anchor="middle" font-family="monospace" font-size="12" fill="#DAD9CE">--sage</text>
+    <text x="49" y="142" text-anchor="middle" font-family="monospace" font-size="11" fill="#A7B38C">#A7B38C</text>
+  </g>
+  <g transform="translate(256, 90)">
+    <rect width="98" height="100" rx="10" fill="#568259"/>
+    <text x="49" y="124" text-anchor="middle" font-family="monospace" font-size="12" fill="#DAD9CE">--green</text>
+    <text x="49" y="142" text-anchor="middle" font-family="monospace" font-size="11" fill="#A7B38C">#568259</text>
+  </g>
+  <g transform="translate(368, 90)">
+    <rect width="98" height="100" rx="10" fill="#3E5C3F"/>
+    <text x="49" y="124" text-anchor="middle" font-family="monospace" font-size="12" fill="#DAD9CE">--forest</text>
+    <text x="49" y="142" text-anchor="middle" font-family="monospace" font-size="11" fill="#A7B38C">#3E5C3F</text>
+  </g>
+  <g transform="translate(480, 90)">
+    <rect width="98" height="100" rx="10" fill="#335046"/>
+    <text x="49" y="124" text-anchor="middle" font-family="monospace" font-size="12" fill="#DAD9CE">--deep</text>
+    <text x="49" y="142" text-anchor="middle" font-family="monospace" font-size="11" fill="#A7B38C">#335046</text>
+  </g>
+  <g transform="translate(592, 90)">
+    <rect width="98" height="100" rx="10" fill="#0F1A15" stroke="#568259" stroke-width="1.5"/>
+    <text x="49" y="124" text-anchor="middle" font-family="monospace" font-size="12" fill="#DAD9CE">--bg</text>
+    <text x="49" y="142" text-anchor="middle" font-family="monospace" font-size="11" fill="#A7B38C">#0F1A15</text>
+  </g>
+</svg>
